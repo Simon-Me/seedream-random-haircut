@@ -1,0 +1,184 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(80% 80% at 50% 20%, #1a1a1a 0%, #0f1115 100%);
+  color: #e6e9ef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px; /* larger overall */
+  padding: 2.5rem;
+}
+
+header {
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #a0a0a0;
+}
+
+.explain { margin-top: 1rem; display: grid; gap: .25rem; }
+.hair-title { font-weight: 800; font-size: 1.15rem; }
+.hair-reason { color: #b5bac4; }
+
+/* hair info chips */
+.hair-title, .hair-reason {
+  display: inline-block;
+  padding: .45rem .75rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+}
+
+.webcam-container, .image-container {
+  position: relative;
+  width: 100%;
+  padding-top: 66.66%; /* 3:2 Aspect Ratio, larger visual area */
+  margin-bottom: 2rem;
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+  box-shadow: 0 12px 50px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+}
+
+#webcam, #resultImage, #mainImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* keep original proportions, no cropping */
+  background: #111; /* subtle backdrop for letterboxing */
+}
+
+/* slim progress bar over the image */
+.progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, #7c3aed, #2563eb);
+  box-shadow: 0 0 14px rgba(124,58,237,0.5);
+  transition: width 0.2s ease;
+  z-index: 2;
+}
+
+#webcam {
+  transform: scaleX(-1); /* Mirror view */
+}
+
+.primary-btn, .secondary-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0.5rem;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  color: white;
+}
+
+/* Mobile: make image area bigger and reduce paddings */
+@media (max-width: 640px) {
+  .container { max-width: 100%; padding: 1rem; }
+  .webcam-container, .image-container { padding-top: 100%; border-radius: 18px; }
+  .primary-btn, .secondary-btn { width: 100%; }
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 20px rgba(106, 17, 203, 0.4);
+}
+
+.secondary-btn {
+  background-color: #333;
+  color: #e0e0e0;
+}
+
+.secondary-btn:hover {
+  background-color: #444;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* --- LOADER --- */
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(18, 18, 18, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+}
+
+.spinner {
+  border: 6px solid #444;
+  border-top: 6px solid #6a11cb;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1.5rem;
+}
+
+.loader-overlay p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+

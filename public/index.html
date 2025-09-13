@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Haircut Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Max’ Neue Friese</h1>
+      <p>Finde einfach heraus, welche Frisur zu Max passt.</p>
+    </header>
+
+    <main>
+      <div class="image-container">
+        <div id="progressBar" class="progress-bar"></div>
+        <img id="mainImage" src="/333.png" alt="Base image" />
+      </div>
+      <button id="randomBtn" class="primary-btn">Zufällige Frisur</button>
+      <div class="explain">
+        <div id="hairTitle" class="hair-title"></div>
+        <div id="hairReason" class="hair-reason"></div>
+      </div>
+    </main>
+
+    <div id="loader" class="loader-overlay" style="display: none;">
+      <div class="spinner"></div>
+      <p>Styling in progress...</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
